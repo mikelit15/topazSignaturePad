@@ -1,6 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <!-- The one place this program's version is set. Bump it when publishing to the
+         share; the version label in the window, version.txt, and the installer's update
+         detection all follow from here. -->
+    <Version>1.0.0</Version>
+
     <OutputType>WinExe</OutputType>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationIcon>imgs\topazIcon.ico</ApplicationIcon>
@@ -18,9 +23,5 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
-
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command='xcopy /Y /E /I "$(ProjectDir)imgs" "$(TargetDir)imgs\"' />
-  </Target>
 
 </Project>

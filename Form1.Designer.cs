@@ -1,7 +1,4 @@
-﻿using System.Drawing;
-using System.Windows.Forms;
-
-namespace topaz
+﻿namespace topaz
 {
     partial class Form1
     {
@@ -10,12 +7,16 @@ namespace topaz
         private System.Windows.Forms.Panel signaturePanel;
         private System.Windows.Forms.Button doneButton;
         private System.Windows.Forms.Button clearButton;
-        
+
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing)
             {
-                components.Dispose();
+                components?.Dispose();
+                sign?.Dispose();
+                done?.Dispose();
+                clear?.Dispose();
+                please?.Dispose();
             }
             base.Dispose(disposing);
         }
@@ -36,15 +37,15 @@ namespace topaz
             // 
             this.signaturePanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.signaturePanel.Location = new System.Drawing.Point(10, 12);
-            this.signaturePanel.BackColor = Color.White;
+            this.signaturePanel.BackColor = System.Drawing.Color.White;
             this.signaturePanel.Name = "signaturePanel";
             this.signaturePanel.Size = new System.Drawing.Size(320, 114);
-            
+
             // 
-            // Clear Button
+            // clearButton
             //
             this.clearButton.Location = new System.Drawing.Point(344, 11);
-            this.clearButton.Name = "cmdStart";
+            this.clearButton.Name = "clearButton";
             this.clearButton.Size = new System.Drawing.Size(75, 23);
             this.clearButton.TabIndex = 0;
             this.clearButton.Text = "Clear";
@@ -52,12 +53,12 @@ namespace topaz
             this.clearButton.Click += new System.EventHandler(this.clearButton_Click);
 
             // 
-            // Done Button
+            // doneButton
             //
             this.doneButton.Location = new System.Drawing.Point(344, 103);
-            this.doneButton.Name = "cmdStart";
+            this.doneButton.Name = "doneButton";
             this.doneButton.Size = new System.Drawing.Size(75, 23);
-            this.doneButton.TabIndex = 0;
+            this.doneButton.TabIndex = 1;
             this.doneButton.Text = "Done";
             this.doneButton.UseVisualStyleBackColor = true;
             this.doneButton.Click += new System.EventHandler(this.doneButton_Click);
@@ -70,7 +71,7 @@ namespace topaz
             this.sigPlusNET1.Location = new System.Drawing.Point(-40, -50);
             this.sigPlusNET1.Name = "sigPlusNET1";
             this.sigPlusNET1.Size = new System.Drawing.Size(460, 190);
-            this.sigPlusNET1.TabIndex = 0;
+            this.sigPlusNET1.TabIndex = 2;
             this.sigPlusNET1.Text = "sigPlusNET1";
             this.sigPlusNET1.PenUp += new System.EventHandler(this.sigPlusNET1_PenUp);
             this.signaturePanel.Controls.Add(this.sigPlusNET1);
@@ -89,7 +90,7 @@ namespace topaz
             this.Name = "Form1";
             this.Text = "Signature Capture";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
-            this.Load += new System.EventHandler(this.Form1_Load);  // Add the Load event
+            this.Load += new System.EventHandler(this.Form1_Load);
             this.ResumeLayout(false);
         }
 

@@ -29,7 +29,7 @@ A simple Windows Forms application in C# for capturing signatures using a Topaz 
 ## Prerequisites
 
 * **Operating System**: Windows 10 or later
-* **Framework**: .NET 9.x (e.g., 9.0 or newer)
+* **Framework**: .NET 10 (`net10.0-windows`)
 * **IDE**: Visual Studio Code or equivalent
 * **Hardware**: Topaz LCD signature pad (e.g., T-LBK460-HSB)
 * **Driver & SDK**:
@@ -79,7 +79,7 @@ A simple Windows Forms application in C# for capturing signatures using a Topaz 
 * **Form1.cs**
 
   * Loads BMP assets from `imgs/` on startup
-  * Configures the pad (graphics, hotspots, capture window) in `cmdStart_Click`
+  * Configures the pad (graphics, hotspots, capture window) in `InitializeTablet`
   * Handles pen-up events to clear or save the signature (`sigPlusNET1_PenUp`)
   * Saves the signature with custom sizing/justification to `signature.png` in `saveImage()`
   * Cleans up hardware state on form closing&#x20;
@@ -94,17 +94,18 @@ A simple Windows Forms application in C# for capturing signatures using a Topaz 
 
 ```
 SignatureCaptureApp/
-├── libs/
-│   └── SigPlusNET.dll
 ├── imgs/
 │   ├── Sign.bmp
 │   ├── Done.bmp
 │   ├── Clear.bmp
-│   └── Please.bmp
+│   ├── Please.bmp
+│   └── topazIcon.ico
+├── SigPlusNET.dll
 ├── Program.cs
 ├── Form1.Designer.cs
 ├── Form1.cs
 ├── Form1.resx
+├── Signature Capture.csproj
 └── README.md
 ```
 
