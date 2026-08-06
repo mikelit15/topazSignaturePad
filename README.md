@@ -1,3 +1,28 @@
+> **SUPERSEDED - REFERENCE COPY. DO NOT MODIFY. DO NOT BUILD FOR PRODUCTION.**
+>
+> This is the pre-port Windows Forms original, `Signature Capture.csproj` version 1.0.0. It was
+> replaced by the WinUI 3 rewrite in `C:\workspace\CSharp\topaz` (same project file name, version
+> 2.0.0). That directory's README describes the program that is maintained.
+>
+> This copy is kept as a record of how the WinForms version behaved and as a rollback baseline. It
+> is not listed in `C:\workspace\CSharp\CSharp.sln`, so a solution build does not touch it.
+>
+> Two things carried over into the rewrite unchanged. The executable is named
+> `Signature Capture.exe`, and Peddler ID and Veteran ID launch it by that name -
+> `peddlerID\Utils.cs` line 179 and `veteranID\Utils.cs` line 181 both build the path with
+> `Path.Combine(..., "topaz", "Signature Capture.exe")`. This version gets that name from the
+> project file; the rewrite pins `<AssemblyName>` explicitly so it cannot drift. And
+> `SigPlusNET.dll` is vendored beside the project as a `<Reference>` with a `HintPath` rather than
+> referenced as a NuGet package.
+>
+> Where the other legacy programs here hand updates to the installer, this one does not: there is
+> no `Process.Start` anywhere in it. The rewrite adds an update check, in
+> `topaz\Services\UpdateService.cs`.
+>
+> Everything below is the original text, describing the Windows Forms program as it was.
+
+---
+
 # Signature Capture App
 
 A simple Windows Forms application in C# for capturing signatures using a Topaz LCD signature pad. Displays instructions and buttons on the pad’s LCD and on the PC form, captures the signature, and saves it as a PNG file.
