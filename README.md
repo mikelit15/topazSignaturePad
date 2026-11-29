@@ -29,6 +29,16 @@ When the form opens, it turns the tablet on, paints the signing prompt and the C
 
 The test for completion is the presence of pen points. The utility records what was drawn. The calling clerk application is responsible for associating the image with a person's record and deciding whether it is usable.
 
+## What the signer sees on the pad
+
+The signing layout consists of four small bitmaps. The program writes `Sign.bmp` into the background display buffer, places Clear and Done graphics on the right and restricts signature collection to a 174 × 44 area beginning at (17, 17). The SDK treats the two button regions as separate hotspots. On pen-up, the form checks Clear first, then Done. That separation lets a signer lift the stylus between letters without accepting the form, and tap the buttons without adding their shapes to the exported ink.
+
+![The four original Topaz bitmap resources showing the signing line, Clear button, Done button and Please sign prompt at twice their stored dimensions.](docs/images/lcd-prompts.png)
+
+*The actual [bitmap resources](imgs/) used by this version. The full signing background is 240 × 64 pixels. The Clear and Done bitmaps are placed over that background, and the Please prompt appears briefly when Done is tapped without any pen points.*
+
+For example, a signer can write half a name, decide to start again, tap Clear and sign a second time. Clearing discards the current points and restores the signing layout. Only accepting the second set of strokes writes the PNG. If the signer taps Done immediately after clearing, the tablet displays the prompt for about three quarters of a second and re-arms capture. The clerk can perform the same empty-signature check from the PC and gets a Windows message box. [Pen-up handler and form controls](Form1.cs)
+
 ## The image that goes back to the host
 
 After Done, the form requests a 2000 × 700 image from the SDK and saves it as `signature.png` beside the executable. Every successful capture uses that same filename. Peddler ID and Veteran ID launch `topaz\Signature Capture.exe` by name, which explains the executable name in the [project file](Signature%20Capture.csproj). The form resets the pad when it closes.
@@ -42,6 +52,12 @@ After Done, the form requests a 2000 × 700 image from the SDK and saves it as `
 The export is rendered from the SDK's captured strokes with a centered layout, a 10-pixel margin and a heavier pen for legibility at the target size. This explains how a small physical LCD can produce a 2000 × 700 image without enlarging a screenshot of the pad. Look for the sample above when comparing the expected background and stroke appearance. [Export routine](Form1.cs)
 
 There is one output slot per installation. A host that needs to retain a previous signature must read or copy it before the next successful capture replaces it. Closing the form clears the tablet's touch regions, restores the full LCD and signing windows, returns capture mode to its default and switches the device off. The next caller can then begin with a fresh pad. The sample and device photograph are repository artifacts. A physical tablet is needed to check the device interaction end to end.
+
+### A second session and an older PNG
+
+Suppose an ID application launches Signature Capture, retrieves a successful `signature.png` and later starts the utility for a different applicant. The archived helper clears the **tablet** on startup. Its startup and form-close paths do not delete the **file** left by the first session. If the operator closes the second window before pressing Done, the pad returns to idle and the first PNG can still be on disk. A caller that uses file existence as its only completion check could pick up the wrong signature. This follows from the WinForms lifecycle and export code in this version. [Application entry point](Program.cs) · [Initialization, export and shutdown](Form1.cs)
+
+The bottom-right version badge reads the running assembly's version. The installer uses a published version file to identify updates. That distinction matters on a workstation where an older executable is still in use: the badge identifies the build that opened the capture window. [Version lookup](VersionInfo.cs) · [Badge display](VersionBadge.cs)
 
 ## Using an existing installation
 
